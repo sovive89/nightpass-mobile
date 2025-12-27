@@ -1,4 +1,4 @@
-import { Text, View, Image, TouchableOpacity, FlatList, Modal } from "react-native";
+import { Text, View, Image, TouchableOpacity, FlatList, Modal, ActivityIndicator } from "react-native";
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
@@ -6,23 +6,34 @@ import { Platform } from "react-native";
 
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
+import { LoginButton } from "@/components/LoginButton";
 import { useColors } from "@/hooks/use-colors";
+import { useAuth } from "@/hooks/use-auth";
 import { useApp } from "@/contexts/AppContext";
-import { mockUser, Ticket } from "@/data/mockData";
+import { Ticket } from "@/data/mockData";
 
 export default function ProfileScreen() {
   const colors = useColors();
   const router = useRouter();
-  const { state, setAuthenticated } = useApp();
+  const { user, isAuthenticated, loading, logout } = useAuth();
+  const { state } = useApp();
   const [showTicketModal, setShowTicketModal] = useState(false);
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (Platform.OS !== "web") {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
-    setAuthenticated(false);
-    router.replace("/");
+    setLoggingOut(true);
+    try {
+      await logout();
+      router.replace("/");
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   const handleTicketPress = (ticket: Ticket) => {
@@ -117,14 +128,79 @@ export default function ProfileScreen() {
     </TouchableOpacity>
   );
 
+  // Loading state
+  if (loading) {
+    return (
+      <ScreenContainer>
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: colors.background,
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <ActivityIndicator size="large" color={colors.primary} />
+          <Text style={{ color: colors.muted, marginTop: 16, fontSize: 16 }}>
+            Carregando...
+          </Text>
+        </View>
+      </ScreenContainer>
+    );
+  }
+
+  // Not authenticated - show login prompt
+  if (!isAuthenticated) {
+    return (
+      <ScreenContainer>
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: colors.background,
+            justifyContent: "center",
+            alignItems: "center",
+            padding: 32,
+          }}
+        >
+          <IconSymbol name="person.fill" size={64} color={colors.muted} />
+          <Text
+            style={{
+              color: colors.foreground,
+              fontSize: 24,
+              fontWeight: "bold",
+              marginTop: 24,
+              textAlign: "center",
+            }}
+          >
+            Faça login para acessar seu perfil
+          </Text>
+          <Text
+            style={{
+              color: colors.muted,
+              fontSize: 16,
+              textAlign: "center",
+              marginTop: 12,
+              marginBottom: 32,
+              lineHeight: 24,
+            }}
+          >
+            Acesse seus ingressos, histórico de pedidos e muito mais
+          </Text>
+          <LoginButton style={{ width: "100%" }} />
+        </View>
+      </ScreenContainer>
+    );
+  }
+
   const menuItems = [
     { icon: "gear" as const, label: "Configurações", onPress: () => {} },
     { icon: "heart.fill" as const, label: "Favoritos", onPress: () => {} },
     {
       icon: "rectangle.portrait.and.arrow.right" as const,
-      label: "Sair",
+      label: loggingOut ? "Saindo..." : "Sair",
       onPress: handleLogout,
       danger: true,
+      disabled: loggingOut,
     },
   ];
 
@@ -141,15 +217,22 @@ export default function ProfileScreen() {
             borderBottomColor: colors.border,
           }}
         >
-          <Image
-            source={{ uri: mockUser.avatar }}
+          {/* Avatar */}
+          <View
             style={{
               width: 80,
               height: 80,
               borderRadius: 40,
+              backgroundColor: colors.primary,
+              justifyContent: "center",
+              alignItems: "center",
               marginBottom: 12,
             }}
-          />
+          >
+            <Text style={{ color: colors.background, fontSize: 32, fontWeight: "bold" }}>
+              {user?.name?.charAt(0)?.toUpperCase() || "U"}
+            </Text>
+          </View>
           <Text
             style={{
               color: colors.foreground,
@@ -157,10 +240,10 @@ export default function ProfileScreen() {
               fontWeight: "bold",
             }}
           >
-            {mockUser.name}
+            {user?.name || "Usuário"}
           </Text>
           <Text style={{ color: colors.muted, fontSize: 14, marginTop: 4 }}>
-            {mockUser.email}
+            {user?.email || ""}
           </Text>
         </View>
 
@@ -219,12 +302,14 @@ export default function ProfileScreen() {
             <TouchableOpacity
               key={index}
               onPress={item.onPress}
+              disabled={item.disabled}
               activeOpacity={0.7}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
                 paddingVertical: 16,
                 paddingHorizontal: 20,
+                opacity: item.disabled ? 0.5 : 1,
               }}
             >
               <IconSymbol
@@ -242,7 +327,12 @@ export default function ProfileScreen() {
               >
                 {item.label}
               </Text>
-              <IconSymbol name="chevron.right" size={20} color={colors.muted} />
+              {!item.disabled && (
+                <IconSymbol name="chevron.right" size={20} color={colors.muted} />
+              )}
+              {item.disabled && loggingOut && (
+                <ActivityIndicator size="small" color={colors.error} />
+              )}
             </TouchableOpacity>
           ))}
         </View>

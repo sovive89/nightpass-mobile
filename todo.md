@@ -21,3 +21,13 @@
 - [x] Atualizar app.config.ts com branding
 - [x] Testar fluxos principais
 - [x] Criar checkpoint final
+
+## Autenticação com Supabase
+- [x] Configurar cliente Supabase (usando Manus OAuth integrado)
+- [x] Criar tela de Login
+- [x] Criar tela de Cadastro (integrado com Manus OAuth)
+- [x] Criar tela de Recuperação de Senha (gerenciado pelo Manus OAuth)
+- [x] Integrar autenticação com AppContext
+- [x] Implementar proteção de rotas autenticadas
+- [x] Persistir sessão do usuário (via SecureStore/Cookie)
+- [x] Testar fluxos de autenticação

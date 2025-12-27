@@ -88,6 +88,11 @@ export default function RootLayout() {
           {/* If a screen needs the native header, explicitly enable it and set a human title via Stack.Screen options. */}
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="login" />
+            <Stack.Screen name="event/[id]" />
+            <Stack.Screen name="menu/[id]" />
+            <Stack.Screen name="order-confirmation" />
+            <Stack.Screen name="bar-order-confirmation" />
             <Stack.Screen name="oauth/callback" />
           </Stack>
           <StatusBar style="auto" />
