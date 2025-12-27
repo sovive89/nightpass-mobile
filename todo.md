@@ -1,0 +1,23 @@
+# NightPass Mobile - TODO
+
+- [x] Configurar tema escuro com cores NightPass (gold/purple)
+- [x] Configurar estrutura de navegação (tabs + stacks)
+- [x] Adicionar mapeamento de ícones para tabs
+- [x] Criar dados mockados (eventos, cardápio, usuário)
+- [x] Criar contexto global para carrinho e estado do app
+- [x] Desenvolver tela Welcome/Splash
+- [x] Desenvolver tela de Login
+- [x] Desenvolver tela Home com lista de eventos
+- [x] Implementar busca e filtros de eventos
+- [x] Desenvolver tela de detalhes do evento
+- [x] Implementar modal de compra de ingresso
+- [x] Desenvolver tela de cardápio do bar
+- [x] Desenvolver tela de carrinho/sacola
+- [x] Implementar lógica de adicionar/remover itens
+- [x] Desenvolver tela de confirmação de pedido com QR
+- [x] Desenvolver tela de perfil do usuário
+- [x] Implementar seção "Meus Ingressos"
+- [x] Gerar logo personalizado do app
+- [x] Atualizar app.config.ts com branding
+- [x] Testar fluxos principais
+- [x] Criar checkpoint final
