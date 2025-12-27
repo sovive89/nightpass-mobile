@@ -1,10 +1,10 @@
-import { Text, View, Image, TouchableOpacity } from "react-native";
+import { Text, View, Image, TouchableOpacity, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Platform } from "react-native";
 
 import { ScreenContainer } from "@/components/screen-container";
-import { LoginButton } from "@/components/LoginButton";
+import { SocialLoginButtons } from "@/components/SocialLoginButtons";
 import { useColors } from "@/hooks/use-colors";
 import { useAuth } from "@/hooks/use-auth";
 import { useEffect } from "react";
@@ -30,11 +30,10 @@ export default function LoginScreen() {
 
   return (
     <ScreenContainer edges={["top", "bottom", "left", "right"]}>
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: colors.background,
-        }}
+      <ScrollView
+        style={{ flex: 1, backgroundColor: colors.background }}
+        contentContainerStyle={{ flexGrow: 1 }}
+        showsVerticalScrollIndicator={false}
       >
         {/* Hero Section */}
         <View
@@ -42,17 +41,18 @@ export default function LoginScreen() {
             flex: 1,
             justifyContent: "center",
             alignItems: "center",
-            paddingHorizontal: 32,
+            paddingHorizontal: 24,
+            paddingTop: 40,
           }}
         >
           {/* Logo */}
           <View
             style={{
-              width: 120,
-              height: 120,
-              borderRadius: 30,
+              width: 100,
+              height: 100,
+              borderRadius: 25,
               overflow: "hidden",
-              marginBottom: 32,
+              marginBottom: 24,
               shadowColor: colors.primary,
               shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.3,
@@ -62,7 +62,7 @@ export default function LoginScreen() {
           >
             <Image
               source={require("@/assets/images/icon.png")}
-              style={{ width: 120, height: 120 }}
+              style={{ width: 100, height: 100 }}
               resizeMode="cover"
             />
           </View>
@@ -71,10 +71,10 @@ export default function LoginScreen() {
           <Text
             style={{
               color: colors.foreground,
-              fontSize: 36,
+              fontSize: 32,
               fontWeight: "bold",
               textAlign: "center",
-              marginBottom: 12,
+              marginBottom: 8,
             }}
           >
             NightPass
@@ -84,69 +84,78 @@ export default function LoginScreen() {
           <Text
             style={{
               color: colors.muted,
-              fontSize: 18,
+              fontSize: 16,
               textAlign: "center",
-              lineHeight: 26,
-              marginBottom: 48,
+              lineHeight: 24,
+              marginBottom: 32,
             }}
           >
             Descubra os melhores eventos{"\n"}e festas da sua cidade
           </Text>
-
-          {/* Features */}
-          <View style={{ width: "100%", marginBottom: 48 }}>
-            {[
-              { icon: "🎫", text: "Compre ingressos com facilidade" },
-              { icon: "🍸", text: "Peça no bar sem filas" },
-              { icon: "📱", text: "QR Code para entrada rápida" },
-            ].map((feature, index) => (
-              <View
-                key={index}
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  marginBottom: 16,
-                }}
-              >
-                <Text style={{ fontSize: 24, marginRight: 16 }}>
-                  {feature.icon}
-                </Text>
-                <Text
-                  style={{
-                    color: colors.foreground,
-                    fontSize: 16,
-                  }}
-                >
-                  {feature.text}
-                </Text>
-              </View>
-            ))}
-          </View>
         </View>
 
-        {/* Bottom Section */}
+        {/* Login Section */}
         <View
           style={{
             paddingHorizontal: 24,
             paddingBottom: 32,
           }}
         >
-          {/* Login Button */}
-          <LoginButton style={{ marginBottom: 16 }} />
+          {/* Social Login Buttons */}
+          <SocialLoginButtons />
+
+          {/* Divider */}
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              marginVertical: 24,
+            }}
+          >
+            <View
+              style={{
+                flex: 1,
+                height: 1,
+                backgroundColor: colors.border,
+              }}
+            />
+            <Text
+              style={{
+                color: colors.muted,
+                fontSize: 14,
+                marginHorizontal: 16,
+              }}
+            >
+              ou
+            </Text>
+            <View
+              style={{
+                flex: 1,
+                height: 1,
+                backgroundColor: colors.border,
+              }}
+            />
+          </View>
 
           {/* Continue as Guest */}
           <TouchableOpacity
             onPress={handleContinueAsGuest}
             activeOpacity={0.7}
             style={{
-              paddingVertical: 16,
+              backgroundColor: colors.surface,
+              paddingVertical: 14,
+              paddingHorizontal: 24,
+              borderRadius: 12,
               alignItems: "center",
+              borderWidth: 1,
+              borderColor: colors.border,
             }}
           >
             <Text
               style={{
-                color: colors.muted,
+                color: colors.foreground,
                 fontSize: 16,
+                fontWeight: "600",
               }}
             >
               Continuar como convidado
@@ -159,7 +168,7 @@ export default function LoginScreen() {
               color: colors.muted,
               fontSize: 12,
               textAlign: "center",
-              marginTop: 16,
+              marginTop: 24,
               lineHeight: 18,
             }}
           >
@@ -168,7 +177,7 @@ export default function LoginScreen() {
             <Text style={{ color: colors.primary }}>Política de Privacidade</Text>
           </Text>
         </View>
-      </View>
+      </ScrollView>
     </ScreenContainer>
   );
 }

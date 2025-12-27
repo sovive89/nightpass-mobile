@@ -31,3 +31,8 @@
 - [x] Implementar proteção de rotas autenticadas
 - [x] Persistir sessão do usuário (via SecureStore/Cookie)
 - [x] Testar fluxos de autenticação
+
+## Login por Redes Sociais
+- [x] Criar componentes de botão para login social (Google, Apple, Facebook)
+- [x] Atualizar tela de login com opções de redes sociais
+- [x] Testar visual e funcionalidade
